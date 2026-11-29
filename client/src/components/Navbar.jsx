@@ -1,5 +1,5 @@
-import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { UtensilsCrossed, Plus } from 'lucide-react';
+import { Link, NavLink } from 'react-router-dom';
+import { UtensilsCrossed } from 'lucide-react';
 
 const links = [
   { to: '/',           label: 'Home' },
@@ -8,8 +8,6 @@ const links = [
 ];
 
 export default function Navbar() {
-  const navigate = useNavigate();
-
   return (
     <nav className="sticky top-0 z-50 bg-soft-white border-b border-cream-300 shadow-warm">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
@@ -23,7 +21,7 @@ export default function Navbar() {
             </span>
           </Link>
 
-          {/* Desktop nav links + CTA — hidden on mobile (BottomNav takes over) */}
+          {/* Desktop nav links — hidden on mobile (BottomNav takes over) */}
           <div className="hidden md:flex items-center gap-6">
             {links.map((l) => (
               <NavLink
@@ -41,13 +39,6 @@ export default function Navbar() {
                 {l.label}
               </NavLink>
             ))}
-            <button
-              onClick={() => navigate('/recipes/add')}
-              className="btn-primary text-sm"
-            >
-              <Plus size={15} />
-              Add Recipe
-            </button>
           </div>
 
         </div>
