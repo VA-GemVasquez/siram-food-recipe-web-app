@@ -1,23 +1,21 @@
-import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { UtensilsCrossed, Menu, X, Plus } from 'lucide-react';
+import { UtensilsCrossed, Plus } from 'lucide-react';
+
+const links = [
+  { to: '/',           label: 'Home' },
+  { to: '/recipes',    label: 'Recipes' },
+  { to: '/categories', label: 'Categories' },
+];
 
 export default function Navbar() {
-  const [open, setOpen] = useState(false);
   const navigate = useNavigate();
-
-  const links = [
-    { to: '/',           label: 'Home' },
-    { to: '/recipes',    label: 'Recipes' },
-    { to: '/categories', label: 'Categories' },
-  ];
 
   return (
     <nav className="sticky top-0 z-50 bg-soft-white border-b border-cream-300 shadow-warm">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between h-14">
 
-          {/* Logo */}
+          {/* Logo — always visible */}
           <Link to="/" className="flex items-center gap-2">
             <UtensilsCrossed size={18} className="text-chili" />
             <span className="font-display text-lg font-bold text-brown tracking-tight">
@@ -25,7 +23,7 @@ export default function Navbar() {
             </span>
           </Link>
 
-          {/* Desktop nav */}
+          {/* Desktop nav links + CTA — hidden on mobile (BottomNav takes over) */}
           <div className="hidden md:flex items-center gap-6">
             {links.map((l) => (
               <NavLink
@@ -52,45 +50,7 @@ export default function Navbar() {
             </button>
           </div>
 
-          {/* Mobile hamburger */}
-          <button
-            className="md:hidden p-2 rounded text-brown-700 hover:text-brown"
-            onClick={() => setOpen(!open)}
-            aria-label="Toggle menu"
-          >
-            {open ? <X size={20} /> : <Menu size={20} />}
-          </button>
         </div>
-
-        {/* Mobile menu */}
-        {open && (
-          <div className="md:hidden py-3 pb-4 border-t border-cream-300 space-y-1">
-            {links.map((l) => (
-              <NavLink
-                key={l.to}
-                to={l.to}
-                end={l.to === '/'}
-                onClick={() => setOpen(false)}
-                className={({ isActive }) =>
-                  `block px-3 py-2 rounded text-sm font-medium transition-colors ${
-                    isActive ? 'text-chili bg-chili-50' : 'text-brown-700 hover:text-brown hover:bg-cream'
-                  }`
-                }
-              >
-                {l.label}
-              </NavLink>
-            ))}
-            <div className="pt-2 px-1">
-              <button
-                onClick={() => { navigate('/recipes/add'); setOpen(false); }}
-                className="btn-primary w-full justify-center text-sm"
-              >
-                <Plus size={15} />
-                Add Recipe
-              </button>
-            </div>
-          </div>
-        )}
       </div>
     </nav>
   );

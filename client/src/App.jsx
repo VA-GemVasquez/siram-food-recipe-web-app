@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import Navbar        from './components/Navbar';
+import BottomNav     from './components/BottomNav';
 import Footer        from './components/Footer';
 import Home          from './pages/Home';
 import Recipes       from './pages/Recipes';
@@ -87,7 +88,7 @@ function AppLayout() {
     <div className="min-h-screen flex flex-col bg-cream">
       <Navbar />
       <ToastNotification />
-      <main className="flex-1 relative">
+      <main className="flex-1 relative pb-20 md:pb-0">
         {layers.map((layer) => {
           let animClass = '';
           if (layer.role === 'entering') animClass = 'page-fade-in';
@@ -109,7 +110,8 @@ function AppLayout() {
           );
         })}
       </main>
-      <Footer />
+      <div className="hidden md:block"><Footer /></div>
+      <BottomNav />
     </div>
   );
 }
