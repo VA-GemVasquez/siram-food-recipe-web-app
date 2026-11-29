@@ -7,16 +7,16 @@ export default function ConfirmDialog({ isOpen, title, message, onConfirm, onCan
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-black/40"
+        className="absolute inset-0 bg-brown/50"
         onClick={onCancel}
       />
       {/* Dialog */}
-      <div className="relative bg-white rounded-md border border-stone-200 max-w-md w-full p-6">
+      <div className="relative bg-soft-white rounded-md border border-cream-300 shadow-warm-md max-w-md w-full p-6">
         <div className="flex items-start gap-4">
-          <AlertTriangle size={20} className="text-red-500 flex-shrink-0 mt-0.5" />
+          <AlertTriangle size={20} className="text-chili-400 flex-shrink-0 mt-0.5" />
           <div className="flex-1">
-            <h2 className="text-base font-bold text-siram-text">{title}</h2>
-            <p className="text-siram-muted text-sm mt-1 leading-relaxed">{message}</p>
+            <h2 className="text-base font-bold text-brown">{title}</h2>
+            <p className="text-brown-700 text-sm mt-1 leading-relaxed">{message}</p>
           </div>
         </div>
 
@@ -35,7 +35,7 @@ export default function ConfirmDialog({ isOpen, title, message, onConfirm, onCan
           >
             {isLoading ? (
               <span className="flex items-center gap-2">
-                <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                <div className="w-4 h-4 border-2 border-soft-white border-t-transparent rounded-full animate-spin" />
                 Deleting…
               </span>
             ) : confirmLabel}

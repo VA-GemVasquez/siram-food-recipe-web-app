@@ -45,7 +45,9 @@ export default function RecipeDetails() {
   if (loading) return <Loading message="Loading recipe…" />;
   if (error)   return (
     <div className="max-w-2xl mx-auto px-4 py-20">
-      <p className="text-red-500 font-medium">{error}</p>
+      <div className="bg-chili-50 border border-chili-400 rounded-md p-4">
+        <p className="text-chili-400 font-medium">{error}</p>
+      </div>
       <Link to="/recipes" className="btn-ghost mt-4 inline-flex">← Back to Recipes</Link>
     </div>
   );
@@ -63,7 +65,13 @@ export default function RecipeDetails() {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
       {/* Toast */}
       {toast && (
-        <div className={`fixed top-5 right-5 z-50 px-5 py-3 rounded border text-sm font-medium ${toast.type === 'error' ? 'bg-red-50 border-red-200 text-red-700' : 'bg-green-50 border-green-200 text-green-700'}`}>
+        <div
+          className={`fixed top-5 right-5 z-50 px-5 py-3 rounded border text-sm font-medium shadow-warm-md ${
+            toast.type === 'error'
+              ? 'bg-chili-50 border-chili-400 text-chili-400'
+              : 'bg-leaf-50 border-leaf text-leaf'
+          }`}
+        >
           {toast.msg}
         </div>
       )}
@@ -87,7 +95,7 @@ export default function RecipeDetails() {
       </div>
 
       {/* Hero Image */}
-      <div className="rounded-md overflow-hidden h-56 sm:h-80 mb-8 border border-stone-200">
+      <div className="rounded-md overflow-hidden h-56 sm:h-80 mb-8 border border-cream-300 shadow-warm">
         <img
           src={image_url || PLACEHOLDER}
           alt={recipe_name}
@@ -99,39 +107,39 @@ export default function RecipeDetails() {
       {/* Title + Meta */}
       <div className="mb-6">
         {category_name && (
-          <p className="text-xs font-medium text-primary uppercase tracking-widest mb-2">{category_name}</p>
+          <p className="text-xs font-medium text-chili uppercase tracking-widest mb-2">{category_name}</p>
         )}
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-siram-text leading-tight">
+        <h1 className="font-display text-3xl sm:text-4xl font-bold text-brown leading-tight">
           {recipe_name}
         </h1>
         {description && (
-          <p className="text-siram-muted mt-3 text-base leading-relaxed max-w-2xl">{description}</p>
+          <p className="text-brown-700 mt-3 text-base leading-relaxed max-w-2xl">{description}</p>
         )}
       </div>
 
-      {/* Stats bar — inline, no cards */}
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mb-8 py-4 border-y border-stone-200 text-sm text-siram-muted">
+      {/* Stats bar */}
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mb-8 py-4 border-y border-cream-300 text-sm text-brown-700">
         {preparation_time > 0 && (
           <span className="flex items-center gap-1.5">
-            <Clock size={14} className="text-siram-muted" />
-            Prep: <strong className="text-siram-text ml-1">{formatTime(preparation_time)}</strong>
+            <Clock size={14} className="text-brown-700" />
+            Prep: <strong className="text-brown ml-1">{formatTime(preparation_time)}</strong>
           </span>
         )}
         {cooking_time > 0 && (
           <span className="flex items-center gap-1.5">
-            <Clock size={14} className="text-siram-muted" />
-            Cook: <strong className="text-siram-text ml-1">{formatTime(cooking_time)}</strong>
+            <Clock size={14} className="text-brown-700" />
+            Cook: <strong className="text-brown ml-1">{formatTime(cooking_time)}</strong>
           </span>
         )}
         {servings > 0 && (
           <span className="flex items-center gap-1.5">
-            <Users size={14} className="text-siram-muted" />
-            <strong className="text-siram-text">{servings}</strong> servings
+            <Users size={14} className="text-brown-700" />
+            <strong className="text-brown">{servings}</strong> servings
           </span>
         )}
         {difficulty && (
           <span className="flex items-center gap-1.5">
-            <ChefHat size={14} className="text-siram-muted" />
+            <ChefHat size={14} className="text-brown-700" />
             <span className={`badge ${difficultyColor(difficulty)}`}>{difficulty}</span>
           </span>
         )}
@@ -140,53 +148,53 @@ export default function RecipeDetails() {
       <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
         {/* Ingredients */}
         <div className="md:col-span-2">
-          <div className="border border-stone-200 rounded-md p-5 h-fit">
-            <h2 className="font-display text-lg font-bold text-siram-text mb-4">
+          <div className="bg-soft-white border border-cream-300 rounded-md p-5 h-fit shadow-warm">
+            <h2 className="font-display text-lg font-bold text-brown mb-4">
               Ingredients
-              <span className="ml-2 text-sm font-normal font-sans text-siram-muted">({ingredients.length})</span>
+              <span className="ml-2 text-sm font-normal font-sans text-brown-700">({ingredients.length})</span>
             </h2>
             {ingredients.length > 0 ? (
               <ul className="space-y-2.5">
                 {ingredients.map((ing, i) => (
                   <li key={i} className="flex items-start gap-2 text-sm">
-                    <span className="w-1 h-1 rounded-full bg-primary mt-2 flex-shrink-0 block" />
-                    <span className="text-siram-muted">
+                    <span className="w-1.5 h-1.5 rounded-full bg-chili mt-2 flex-shrink-0 block" />
+                    <span className="text-brown-700">
                       {ing.quantity ? `${formatQuantity(ing.quantity)} ${ing.unit || ''}`.trim() + ' — ' : ''}
-                      <span className="text-siram-text font-medium">{ing.ingredient_name}</span>
+                      <span className="text-brown font-medium">{ing.ingredient_name}</span>
                     </span>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="text-siram-muted text-sm">No ingredients listed.</p>
+              <p className="text-brown-700 text-sm">No ingredients listed.</p>
             )}
           </div>
         </div>
 
         {/* Instructions */}
         <div className="md:col-span-3">
-          <div className="border border-stone-200 rounded-md p-5">
-            <h2 className="font-display text-lg font-bold text-siram-text mb-4">Instructions</h2>
+          <div className="bg-soft-white border border-cream-300 rounded-md p-5 shadow-warm">
+            <h2 className="font-display text-lg font-bold text-brown mb-4">Instructions</h2>
             {instructions.length > 0 ? (
               <ol className="space-y-5">
                 {instructions.map((ins, i) => (
                   <li key={i} className="flex gap-4 items-start">
-                    <span className="flex-shrink-0 w-7 h-7 rounded bg-primary text-white text-xs font-bold flex items-center justify-center">
+                    <span className="flex-shrink-0 w-7 h-7 rounded bg-chili text-soft-white text-xs font-bold flex items-center justify-center">
                       {ins.step_number || i + 1}
                     </span>
-                    <p className="text-siram-text leading-relaxed pt-1 text-sm">{ins.instruction}</p>
+                    <p className="text-brown leading-relaxed pt-1 text-sm">{ins.instruction}</p>
                   </li>
                 ))}
               </ol>
             ) : (
-              <p className="text-siram-muted text-sm">No instructions added.</p>
+              <p className="text-brown-700 text-sm">No instructions added.</p>
             )}
           </div>
         </div>
       </div>
 
       {/* Footer meta */}
-      <div className="flex items-center gap-2 mt-8 pt-5 border-t border-stone-200 text-xs text-siram-muted">
+      <div className="flex items-center gap-2 mt-8 pt-5 border-t border-cream-300 text-xs text-brown-700">
         <Calendar size={12} />
         Added on {formatDate(created_at)}
         {totalTime > 0 && (

@@ -26,10 +26,10 @@ export const formatDate = (dateString) => {
  */
 export const difficultyColor = (difficulty) => {
   switch (difficulty) {
-    case 'Easy':   return 'bg-green-100 text-green-700';
-    case 'Medium': return 'bg-yellow-100 text-yellow-700';
-    case 'Hard':   return 'bg-red-100 text-red-700';
-    default:       return 'bg-gray-100 text-gray-700';
+    case 'Easy':   return 'bg-leaf-50 text-leaf border border-leaf';
+    case 'Medium': return 'bg-orange text-brown';
+    case 'Hard':   return 'bg-chili-50 text-chili-400 border border-chili-400';
+    default:       return 'bg-cream-200 text-brown-700';
   }
 };
 

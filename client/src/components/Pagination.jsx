@@ -18,16 +18,16 @@ export default function Pagination({ pagination, onPageChange }) {
 
   return (
     <div className="flex flex-col sm:flex-row items-center justify-between gap-3 mt-8">
-      <p className="text-sm text-siram-muted">
-        Showing <span className="font-semibold text-siram-text">{start}–{end}</span> of{' '}
-        <span className="font-semibold text-siram-text">{total}</span> recipes
+      <p className="text-sm text-brown-700">
+        Showing <span className="font-semibold text-brown">{start}–{end}</span> of{' '}
+        <span className="font-semibold text-brown">{total}</span> recipes
       </p>
 
       <div className="flex items-center gap-1">
         <button
           onClick={() => onPageChange(page - 1)}
           disabled={page <= 1}
-          className="p-2 rounded border border-stone-200 hover:bg-stone-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          className="p-2 rounded border border-cream-300 bg-soft-white text-brown hover:bg-cream-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
           aria-label="Previous page"
         >
           <ChevronLeft size={16} />
@@ -35,15 +35,15 @@ export default function Pagination({ pagination, onPageChange }) {
 
         {pages.map((p, i) =>
           p === '...' ? (
-            <span key={`dots-${i}`} className="px-2 text-siram-muted">…</span>
+            <span key={`dots-${i}`} className="px-2 text-brown-700">…</span>
           ) : (
             <button
               key={p}
               onClick={() => onPageChange(p)}
               className={`w-9 h-9 rounded text-sm font-medium transition-colors ${
                 p === page
-                  ? 'bg-primary text-white'
-                  : 'border border-stone-200 hover:bg-stone-50 text-siram-text'
+                  ? 'bg-chili text-soft-white'
+                  : 'border border-cream-300 bg-soft-white hover:bg-cream-200 text-brown'
               }`}
             >
               {p}
@@ -54,7 +54,7 @@ export default function Pagination({ pagination, onPageChange }) {
         <button
           onClick={() => onPageChange(page + 1)}
           disabled={page >= totalPages}
-          className="p-2 rounded border border-stone-200 hover:bg-stone-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          className="p-2 rounded border border-cream-300 bg-soft-white text-brown hover:bg-cream-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
           aria-label="Next page"
         >
           <ChevronRight size={16} />

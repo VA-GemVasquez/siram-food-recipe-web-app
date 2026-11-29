@@ -35,12 +35,12 @@ export default function AddRecipe() {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 page-enter">
       <div className="mb-8">
-        <h1 className="font-display text-3xl font-bold text-siram-text">Add Recipe</h1>
-        <p className="text-siram-muted mt-1">Share a new recipe with the community</p>
+        <h1 className="font-display text-3xl font-bold text-brown">Add Recipe</h1>
+        <p className="text-brown-700 mt-1">Share a new recipe with the community</p>
       </div>
 
       {error && (
-        <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-md text-red-600 text-sm">
+        <div className="mb-6 p-4 bg-chili-50 border border-chili-400 rounded-md text-chili-400 text-sm">
           {error}
         </div>
       )}

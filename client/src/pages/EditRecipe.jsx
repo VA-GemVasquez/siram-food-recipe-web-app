@@ -45,19 +45,21 @@ export default function EditRecipe() {
   if (pageLoading) return <Loading message="Loading recipe…" />;
   if (pageError)   return (
     <div className="max-w-2xl mx-auto px-4 py-20 text-center">
-      <p className="text-red-500 font-medium">{pageError}</p>
+      <div className="bg-chili-50 border border-chili-400 rounded-md p-4">
+        <p className="text-chili-400 font-medium">{pageError}</p>
+      </div>
     </div>
   );
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
       <div className="mb-8">
-        <h1 className="font-display text-3xl font-bold text-siram-text">Edit Recipe</h1>
-        <p className="text-siram-muted mt-1">Update the details for <strong>{recipe?.recipe_name}</strong></p>
+        <h1 className="font-display text-3xl font-bold text-brown">Edit Recipe</h1>
+        <p className="text-brown-700 mt-1">Update the details for <strong>{recipe?.recipe_name}</strong></p>
       </div>
 
       {submitError && (
-        <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-md text-red-600 text-sm">
+        <div className="mb-6 p-4 bg-chili-50 border border-chili-400 rounded-md text-chili-400 text-sm">
           {submitError}
         </div>
       )}

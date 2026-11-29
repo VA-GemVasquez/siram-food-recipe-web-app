@@ -127,7 +127,7 @@ export default function RecipeForm({ initialData = null, categories = [], onSubm
 
   const FieldError = ({ name }) =>
     errors[name] ? (
-      <p className="flex items-center gap-1 text-red-500 text-xs mt-1">
+      <p className="flex items-center gap-1 text-chili-400 text-xs mt-1">
         <AlertCircle size={12} /> {errors[name]}
       </p>
     ) : null;
@@ -135,8 +135,8 @@ export default function RecipeForm({ initialData = null, categories = [], onSubm
   return (
     <form onSubmit={handleSubmit} className="space-y-8" noValidate>
       {/* ── Basic Info ─────────────────────────────────────────── */}
-      <section className="border border-stone-200 rounded-md p-6 space-y-5">
-        <h2 className="font-display text-lg font-bold text-siram-text border-b border-stone-200 pb-3">
+      <section className="bg-soft-white border border-cream-300 rounded-md p-6 space-y-5 shadow-warm">
+        <h2 className="font-display text-lg font-bold text-brown border-b border-cream-300 pb-3">
           Basic Information
         </h2>
 
@@ -144,14 +144,14 @@ export default function RecipeForm({ initialData = null, categories = [], onSubm
           {/* Recipe Name */}
           <div className="md:col-span-2">
             <label className="label">
-              Recipe Name <span className="text-red-500">*</span>
+              Recipe Name <span className="text-chili-400">*</span>
             </label>
             <input
               type="text"
               value={form.recipe_name}
               onChange={(e) => setField('recipe_name', e.target.value)}
               placeholder="e.g. Bicol Express"
-              className={`input-field ${errors.recipe_name ? 'border-red-400 ring-1 ring-red-400/30' : ''}`}
+              className={`input-field ${errors.recipe_name ? 'border-chili-400 ring-1 ring-chili-400/30' : ''}`}
             />
             <FieldError name="recipe_name" />
           </div>
@@ -171,12 +171,12 @@ export default function RecipeForm({ initialData = null, categories = [], onSubm
           {/* Category */}
           <div>
             <label className="label">
-              Category <span className="text-red-500">*</span>
+              Category <span className="text-chili-400">*</span>
             </label>
             <select
               value={form.category_id}
               onChange={(e) => setField('category_id', e.target.value)}
-              className={`input-field ${errors.category_id ? 'border-red-400' : ''}`}
+              className={`input-field ${errors.category_id ? 'border-chili-400' : ''}`}
             >
               <option value="">Select a category…</option>
               {categories.map((c) => (
@@ -241,8 +241,8 @@ export default function RecipeForm({ initialData = null, categories = [], onSubm
       </section>
 
       {/* ── Image ──────────────────────────────────────────────── */}
-      <section className="border border-stone-200 rounded-md p-6 space-y-4">
-        <h2 className="font-display text-lg font-bold text-siram-text border-b border-stone-200 pb-3">
+      <section className="bg-soft-white border border-cream-300 rounded-md p-6 space-y-4 shadow-warm">
+        <h2 className="font-display text-lg font-bold text-brown border-b border-cream-300 pb-3">
           Recipe Image
         </h2>
         <div>
@@ -258,20 +258,20 @@ export default function RecipeForm({ initialData = null, categories = [], onSubm
         {/* Preview */}
         <div className="mt-3">
           {preview ? (
-            <div className="relative rounded-md overflow-hidden h-52 border border-stone-200">
+            <div className="relative rounded-md overflow-hidden h-52 border border-cream-300">
               <img
                 src={preview}
                 alt="Preview"
                 className="w-full h-full object-cover"
                 onError={() => setPreview('')}
               />
-              <span className="absolute bottom-2 right-2 text-xs bg-black/50 text-white px-2 py-0.5 rounded-full">
+              <span className="absolute bottom-2 right-2 text-xs bg-brown/80 text-cream px-2 py-0.5 rounded">
                 Preview
               </span>
             </div>
           ) : (
-            <div className="flex flex-col items-center justify-center h-40 rounded-md bg-stone-50 border border-dashed border-stone-300 text-siram-muted gap-2">
-              <Image size={24} className="opacity-30" />
+            <div className="flex flex-col items-center justify-center h-40 rounded-md bg-cream border border-dashed border-cream-300 text-brown-500 gap-2">
+              <Image size={24} className="opacity-40" />
               <span className="text-sm">Enter a URL above to preview the image</span>
             </div>
           )}
@@ -279,14 +279,14 @@ export default function RecipeForm({ initialData = null, categories = [], onSubm
       </section>
 
       {/* ── Ingredients ────────────────────────────────────────── */}
-      <section className="border border-stone-200 rounded-md p-6 space-y-4">
-        <h2 className="font-display text-lg font-bold text-siram-text border-b border-stone-200 pb-3">
+      <section className="bg-soft-white border border-cream-300 rounded-md p-6 space-y-4 shadow-warm">
+        <h2 className="font-display text-lg font-bold text-brown border-b border-cream-300 pb-3">
           Ingredients
         </h2>
 
         <div className="space-y-3">
           {/* Header row */}
-          <div className="hidden sm:grid grid-cols-12 gap-2 text-xs font-semibold text-siram-muted uppercase tracking-wide px-1">
+          <div className="hidden sm:grid grid-cols-12 gap-2 text-xs font-semibold text-brown-500 uppercase tracking-wide px-1">
             <span className="col-span-5">Ingredient</span>
             <span className="col-span-3">Quantity</span>
             <span className="col-span-3">Unit</span>
@@ -301,7 +301,7 @@ export default function RecipeForm({ initialData = null, categories = [], onSubm
                   value={ing.ingredient_name}
                   onChange={(e) => setIngredient(i, 'ingredient_name', e.target.value)}
                   placeholder="Ingredient name"
-                  className={`input-field ${errors[`ing_${i}`] ? 'border-red-400' : ''}`}
+                  className={`input-field ${errors[`ing_${i}`] ? 'border-chili-400' : ''}`}
                 />
                 <FieldError name={`ing_${i}`} />
               </div>
@@ -330,7 +330,7 @@ export default function RecipeForm({ initialData = null, categories = [], onSubm
                   type="button"
                   onClick={() => removeIngredient(i)}
                   disabled={form.ingredients.length === 1}
-                  className="p-2 rounded-lg text-siram-muted hover:text-red-500 hover:bg-red-50 disabled:opacity-30 transition-colors"
+                  className="p-2 rounded text-brown-500 hover:text-chili-400 hover:bg-cream disabled:opacity-30 transition-colors"
                   aria-label="Remove ingredient"
                 >
                   <Trash2 size={15} />
@@ -347,8 +347,8 @@ export default function RecipeForm({ initialData = null, categories = [], onSubm
       </section>
 
       {/* ── Instructions ───────────────────────────────────────── */}
-      <section className="border border-stone-200 rounded-md p-6 space-y-4">
-        <h2 className="font-display text-lg font-bold text-siram-text border-b border-stone-200 pb-3">
+      <section className="bg-soft-white border border-cream-300 rounded-md p-6 space-y-4 shadow-warm">
+        <h2 className="font-display text-lg font-bold text-brown border-b border-cream-300 pb-3">
           Cooking Instructions
         </h2>
 
@@ -356,7 +356,7 @@ export default function RecipeForm({ initialData = null, categories = [], onSubm
           {form.instructions.map((ins, i) => (
             <div key={i} className="flex gap-3 items-start">
               {/* Step number */}
-              <span className="flex-shrink-0 w-7 h-7 rounded bg-primary text-white text-xs font-bold flex items-center justify-center mt-1">
+              <span className="flex-shrink-0 w-7 h-7 rounded bg-chili text-soft-white text-xs font-bold flex items-center justify-center mt-1">
                 {i + 1}
               </span>
 
@@ -366,7 +366,7 @@ export default function RecipeForm({ initialData = null, categories = [], onSubm
                   onChange={(e) => setInstruction(i, e.target.value)}
                   placeholder={`Step ${i + 1}: Describe what to do…`}
                   rows={2}
-                  className={`input-field resize-none ${errors[`ins_${i}`] ? 'border-red-400' : ''}`}
+                  className={`input-field resize-none ${errors[`ins_${i}`] ? 'border-chili-400' : ''}`}
                 />
                 <FieldError name={`ins_${i}`} />
               </div>
@@ -374,17 +374,17 @@ export default function RecipeForm({ initialData = null, categories = [], onSubm
               {/* Controls */}
               <div className="flex-shrink-0 flex flex-col gap-1 mt-1">
                 <button type="button" onClick={() => moveInstruction(i, -1)} disabled={i === 0}
-                  className="p-1 rounded-lg text-siram-muted hover:bg-gray-100 disabled:opacity-30"
+                  className="p-1 rounded text-brown-500 hover:bg-cream hover:text-brown disabled:opacity-30"
                   aria-label="Move up">
                   <ChevronUp size={14} />
                 </button>
                 <button type="button" onClick={() => moveInstruction(i, 1)} disabled={i === form.instructions.length - 1}
-                  className="p-1 rounded-lg text-siram-muted hover:bg-gray-100 disabled:opacity-30"
+                  className="p-1 rounded text-brown-500 hover:bg-cream hover:text-brown disabled:opacity-30"
                   aria-label="Move down">
                   <ChevronDown size={14} />
                 </button>
                 <button type="button" onClick={() => removeInstruction(i)} disabled={form.instructions.length === 1}
-                  className="p-1 rounded-lg text-siram-muted hover:text-red-500 hover:bg-red-50 disabled:opacity-30"
+                  className="p-1 rounded text-brown-500 hover:text-chili-400 hover:bg-cream disabled:opacity-30"
                   aria-label="Remove step">
                   <Trash2 size={14} />
                 </button>
@@ -407,7 +407,7 @@ export default function RecipeForm({ initialData = null, categories = [], onSubm
         <button type="submit" disabled={isLoading} className="btn-primary min-w-[150px] justify-center">
           {isLoading ? (
             <>
-              <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+              <div className="w-4 h-4 border-2 border-soft-white border-t-transparent rounded-full animate-spin" />
               Saving…
             </>
           ) : submitLabel}

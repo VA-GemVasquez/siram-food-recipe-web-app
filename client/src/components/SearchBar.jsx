@@ -4,7 +4,7 @@ import { Search, X } from 'lucide-react';
 export default function SearchBar({ value, onChange, placeholder = 'Search recipes...' }) {
   return (
     <div className="relative">
-      <Search size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-siram-muted pointer-events-none" />
+      <Search size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-brown-500 pointer-events-none" />
       <input
         type="text"
         value={value}
@@ -15,7 +15,7 @@ export default function SearchBar({ value, onChange, placeholder = 'Search recip
       {value && (
         <button
           onClick={() => onChange('')}
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-siram-muted hover:text-siram-text"
+          className="absolute right-3 top-1/2 -translate-y-1/2 text-brown-500 hover:text-brown"
           aria-label="Clear search"
         >
           <X size={16} />

@@ -13,14 +13,14 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className="sticky top-0 z-50 bg-white border-b border-stone-200">
+    <nav className="sticky top-0 z-50 bg-soft-white border-b border-cream-300 shadow-warm">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between h-14">
 
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2">
-            <UtensilsCrossed size={18} className="text-primary" />
-            <span className="font-display text-lg font-bold text-siram-text tracking-tight">
+            <UtensilsCrossed size={18} className="text-chili" />
+            <span className="font-display text-lg font-bold text-brown tracking-tight">
               Siram
             </span>
           </Link>
@@ -35,8 +35,8 @@ export default function Navbar() {
                 className={({ isActive }) =>
                   `text-sm font-medium transition-colors ${
                     isActive
-                      ? 'text-primary border-b-2 border-primary pb-0.5'
-                      : 'text-siram-muted hover:text-siram-text'
+                      ? 'text-chili border-b-2 border-chili pb-0.5'
+                      : 'text-brown-700 hover:text-brown'
                   }`
                 }
               >
@@ -54,7 +54,7 @@ export default function Navbar() {
 
           {/* Mobile hamburger */}
           <button
-            className="md:hidden p-2 rounded text-siram-muted hover:text-siram-text"
+            className="md:hidden p-2 rounded text-brown-700 hover:text-brown"
             onClick={() => setOpen(!open)}
             aria-label="Toggle menu"
           >
@@ -64,7 +64,7 @@ export default function Navbar() {
 
         {/* Mobile menu */}
         {open && (
-          <div className="md:hidden py-3 pb-4 border-t border-stone-200 space-y-1">
+          <div className="md:hidden py-3 pb-4 border-t border-cream-300 space-y-1">
             {links.map((l) => (
               <NavLink
                 key={l.to}
@@ -73,7 +73,7 @@ export default function Navbar() {
                 onClick={() => setOpen(false)}
                 className={({ isActive }) =>
                   `block px-3 py-2 rounded text-sm font-medium transition-colors ${
-                    isActive ? 'text-primary bg-siram-light' : 'text-siram-muted hover:text-siram-text hover:bg-stone-50'
+                    isActive ? 'text-chili bg-chili-50' : 'text-brown-700 hover:text-brown hover:bg-cream'
                   }`
                 }
               >

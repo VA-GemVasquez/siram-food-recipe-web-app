@@ -95,7 +95,13 @@ export default function Categories() {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
       {/* Toast */}
       {toast && (
-        <div className={`fixed top-5 right-5 z-50 flex items-center gap-2 px-5 py-3 rounded border text-sm font-medium ${toast.type === 'error' ? 'bg-red-50 border-red-200 text-red-700' : 'bg-green-50 border-green-200 text-green-700'}`}>
+        <div
+          className={`fixed top-5 right-5 z-50 flex items-center gap-2 px-5 py-3 rounded border text-sm font-medium shadow-warm-md ${
+            toast.type === 'error'
+              ? 'bg-chili-50 border-chili-400 text-chili-400'
+              : 'bg-leaf-50 border-leaf text-leaf'
+          }`}
+        >
           {toast.type === 'error' ? <AlertCircle size={15} /> : <CheckCircle size={15} />}
           {toast.msg}
         </div>
@@ -104,8 +110,8 @@ export default function Categories() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
-          <h1 className="font-display text-3xl font-bold text-siram-text">Categories</h1>
-          <p className="text-siram-muted mt-1">Manage recipe categories</p>
+          <h1 className="font-display text-3xl font-bold text-brown">Categories</h1>
+          <p className="text-brown-700 mt-1">Manage recipe categories</p>
         </div>
         <button onClick={openAdd} className="btn-primary self-start sm:self-auto">
           <Plus size={17} />
@@ -115,13 +121,13 @@ export default function Categories() {
 
       {/* Add/Edit form */}
       {showForm && (
-        <div className="border border-stone-200 rounded-md p-5 mb-8 border-l-2 border-l-primary">
-          <h2 className="font-semibold text-siram-text mb-4">
+        <div className="bg-soft-white border border-cream-300 rounded-md p-5 mb-8 border-l-2 border-l-chili shadow-warm">
+          <h2 className="font-semibold text-brown mb-4">
             {editTarget ? `Edit "${editTarget.name}"` : 'New Category'}
           </h2>
           <form onSubmit={handleFormSubmit} className="space-y-4">
             <div>
-              <label className="label">Name <span className="text-red-500">*</span></label>
+              <label className="label">Name <span className="text-chili-400">*</span></label>
               <input
                 type="text"
                 value={formName}
@@ -140,7 +146,11 @@ export default function Categories() {
                 className="input-field resize-none"
               />
             </div>
-            {formError && <p className="text-red-500 text-sm flex items-center gap-1"><AlertCircle size={13} />{formError}</p>}
+            {formError && (
+              <p className="text-chili-400 text-sm flex items-center gap-1">
+                <AlertCircle size={13} />{formError}
+              </p>
+            )}
             <div className="flex gap-3 justify-end">
               <button type="button" onClick={() => setShowForm(false)} className="btn-ghost">Cancel</button>
               <button type="submit" disabled={formLoading} className="btn-primary">
@@ -155,26 +165,31 @@ export default function Categories() {
       {loading ? (
         <Loading message="Loading categories…" />
       ) : error ? (
-        <p className="text-red-500 text-sm">{error}</p>
+        <div className="bg-chili-50 border border-chili-400 rounded-md p-4">
+          <p className="text-chili-400 text-sm">{error}</p>
+        </div>
       ) : categories.length === 0 ? (
-        <div className="py-16 text-siram-muted">
-          <p className="font-semibold text-siram-text mb-1">No categories yet.</p>
+        <div className="py-16 text-brown-700">
+          <p className="font-semibold text-brown mb-1">No categories yet.</p>
           <p className="text-sm">Create one using the button above.</p>
         </div>
       ) : (
         <div className="space-y-3">
           {categories.map((cat) => (
-            <div key={cat.id} className="border border-stone-200 rounded-md p-4 flex items-center gap-4 hover:border-stone-300 transition-colors">
-              <span className="w-2 h-2 rounded-full bg-primary flex-shrink-0" />
+            <div
+              key={cat.id}
+              className="bg-soft-white border border-cream-300 rounded-md p-4 flex items-center gap-4 hover:border-chili transition-colors shadow-warm"
+            >
+              <span className="w-2 h-2 rounded-full bg-chili flex-shrink-0" />
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2">
-                  <h3 className="font-semibold text-siram-text">{cat.name}</h3>
-                  <span className="badge bg-siram-light text-primary text-xs">
+                  <h3 className="font-semibold text-brown">{cat.name}</h3>
+                  <span className="badge bg-orange text-brown text-xs">
                     {cat.recipe_count} recipe{cat.recipe_count !== 1 ? 's' : ''}
                   </span>
                 </div>
                 {cat.description && (
-                  <p className="text-siram-muted text-sm truncate">{cat.description}</p>
+                  <p className="text-brown-700 text-sm truncate">{cat.description}</p>
                 )}
               </div>
               <div className="flex gap-2 flex-shrink-0">
@@ -183,7 +198,7 @@ export default function Categories() {
                 </button>
                 <button
                   onClick={() => setDeleteTarget(cat)}
-                  className="p-2 rounded text-siram-muted hover:text-red-500 hover:bg-red-50 transition-colors"
+                  className="p-2 rounded text-brown-700 hover:text-chili-400 hover:bg-chili-50 transition-colors"
                   aria-label="Delete"
                 >
                   <Trash2 size={15} />

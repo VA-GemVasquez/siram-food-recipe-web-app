@@ -26,7 +26,7 @@ function ToastNotification() {
 
   if (!toast) return null;
   return (
-    <div className="fixed top-5 right-5 z-50 flex items-center gap-2 px-5 py-3 rounded-xl shadow-xl bg-green-500 text-white text-sm font-medium animate-[fadeIn_0.3s_ease-out]">
+    <div className="fixed top-5 right-5 z-50 flex items-center gap-2 px-5 py-3 rounded border border-leaf bg-leaf-50 text-leaf text-sm font-medium shadow-warm-md">
       ✓ {toast}
     </div>
   );
@@ -34,7 +34,7 @@ function ToastNotification() {
 
 function AppLayout() {
   return (
-    <div className="min-h-screen flex flex-col bg-background">
+    <div className="min-h-screen flex flex-col bg-cream">
       <Navbar />
       <ToastNotification />
       <main className="flex-1">

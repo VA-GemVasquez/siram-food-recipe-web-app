@@ -46,8 +46,8 @@ export default function Recipes() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
-          <h1 className="font-display text-3xl font-bold text-siram-text">Recipes</h1>
-          <p className="text-siram-muted mt-1">Discover delicious Filipino and Bicolano dishes</p>
+          <h1 className="font-display text-3xl font-bold text-brown">Recipes</h1>
+          <p className="text-brown-700 mt-1">Discover delicious Filipino and Bicolano dishes</p>
         </div>
         <Link to="/recipes/add" className="btn-primary self-start sm:self-auto">
           <PlusCircle size={17} />
@@ -72,7 +72,7 @@ export default function Recipes() {
           />
         </div>
         <div className="sm:w-44 relative">
-          <SortAsc size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-siram-muted pointer-events-none" />
+          <SortAsc size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-brown-500 pointer-events-none" />
           <select
             value={params.sort}
             onChange={(e) => handleSortChange(e.target.value)}
@@ -83,7 +83,7 @@ export default function Recipes() {
             ))}
           </select>
           <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
-            <svg className="w-4 h-4 text-siram-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-4 h-4 text-brown-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
             </svg>
           </div>
@@ -92,7 +92,7 @@ export default function Recipes() {
 
       {/* Results count */}
       {!loading && pagination && (
-        <p className="text-sm text-siram-muted mb-5">
+        <p className="text-sm text-brown-700 mb-5">
           {pagination.total} recipe{pagination.total !== 1 ? 's' : ''} found
           {params.search ? ` for "${params.search}"` : ''}
         </p>
@@ -102,9 +102,9 @@ export default function Recipes() {
       {loading ? (
         <Loading message="Fetching recipes…" />
       ) : error ? (
-        <div className="text-center py-16">
-          <p className="text-red-500 font-medium">{error}</p>
-          <p className="text-siram-muted text-sm mt-1">Please check your connection and try again.</p>
+        <div className="bg-chili-50 border border-chili-400 rounded-md p-6 text-center my-8">
+          <p className="text-chili-400 font-medium">{error}</p>
+          <p className="text-brown-700 text-sm mt-1">Please check your connection and try again.</p>
         </div>
       ) : recipes.length === 0 ? (
         <EmptyState

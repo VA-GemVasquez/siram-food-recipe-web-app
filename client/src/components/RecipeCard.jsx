@@ -19,10 +19,10 @@ export default function RecipeCard({ recipe }) {
   return (
     <Link
       to={`/recipes/${id}`}
-      className="card group overflow-hidden block hover:border-stone-300 transition-colors duration-150"
+      className="card group overflow-hidden block shadow-warm hover:border-chili transition-colors duration-150"
     >
       {/* Image */}
-      <div className="relative h-44 overflow-hidden bg-siram-light">
+      <div className="relative h-44 overflow-hidden bg-cream-200">
         <img
           src={image_url || PLACEHOLDER}
           alt={recipe_name}
@@ -40,19 +40,19 @@ export default function RecipeCard({ recipe }) {
       {/* Content */}
       <div className="p-4">
         {category_name && (
-          <p className="text-xs text-primary font-medium mb-1 uppercase tracking-wide">{category_name}</p>
+          <p className="text-xs text-chili font-medium mb-1 uppercase tracking-wide">{category_name}</p>
         )}
-        <h3 className="font-display text-base font-bold text-siram-text group-hover:text-primary transition-colors line-clamp-1">
+        <h3 className="font-display text-base font-bold text-brown group-hover:text-chili transition-colors line-clamp-1">
           {recipe_name}
         </h3>
         {description && (
-          <p className="text-siram-muted text-xs mt-1 line-clamp-2 leading-relaxed">
+          <p className="text-brown-500 text-xs mt-1 line-clamp-2 leading-relaxed">
             {truncate(description, 90)}
           </p>
         )}
 
         {/* Meta row */}
-        <div className="flex items-center gap-2 mt-3 text-xs text-siram-muted">
+        <div className="flex items-center gap-2 mt-3 text-xs text-brown-500">
           {cooking_time > 0 && (
             <span className="flex items-center gap-1">
               <Clock size={11} />
