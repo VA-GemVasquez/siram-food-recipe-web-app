@@ -13,44 +13,35 @@
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-white font-semibold rounded-xl
-      hover:bg-orange-600 active:scale-95 transition-all duration-200 shadow-sm;
+    @apply inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-white font-semibold rounded
+      hover:bg-orange-600 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary/40;
   }
   .btn-secondary {
-    @apply inline-flex items-center gap-2 px-5 py-2.5 bg-siram-light text-primary font-semibold rounded-xl
-      hover:bg-orange-100 active:scale-95 transition-all duration-200;
+    @apply inline-flex items-center gap-2 px-5 py-2.5 bg-siram-light text-primary font-semibold rounded
+      hover:bg-orange-100 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-primary/30;
   }
   .btn-ghost {
-    @apply inline-flex items-center gap-2 px-4 py-2 text-siram-muted font-medium rounded-xl
-      hover:bg-siram-border hover:text-siram-text transition-all duration-200;
+    @apply inline-flex items-center gap-2 px-4 py-2 text-siram-muted font-medium rounded
+      hover:text-siram-text hover:bg-stone-100 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-stone-300;
   }
   .btn-danger {
-    @apply inline-flex items-center gap-2 px-5 py-2.5 bg-red-500 text-white font-semibold rounded-xl
-      hover:bg-red-600 active:scale-95 transition-all duration-200;
+    @apply inline-flex items-center gap-2 px-5 py-2.5 bg-red-500 text-white font-semibold rounded
+      hover:bg-red-600 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-red-300;
   }
   .input-field {
-    @apply w-full px-4 py-2.5 border border-siram-border rounded-xl bg-white text-siram-text
+    @apply w-full px-4 py-2.5 border border-siram-border rounded-md bg-white text-siram-text
       placeholder:text-siram-muted focus:outline-none focus:ring-2 focus:ring-primary/30
-      focus:border-primary transition-all duration-200;
+      focus:border-primary transition-colors duration-150;
   }
   .label {
     @apply block text-sm font-semibold text-siram-text mb-1.5;
   }
   .card {
-    @apply bg-white rounded-2xl shadow-card hover:shadow-card-hover transition-all duration-300;
+    @apply bg-white border border-stone-200 rounded-md;
   }
   .badge {
-    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold;
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold;
   }
-}
-
-/* Smooth page transitions */
-.page-enter {
-  animation: fadeIn 0.25s ease-out;
-}
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
 }
 
 /* Scrollbar */

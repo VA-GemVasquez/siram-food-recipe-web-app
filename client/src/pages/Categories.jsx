@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { Plus, Pencil, Trash2, Tag, AlertCircle, CheckCircle } from 'lucide-react';
+import { Plus, Pencil, Trash2, AlertCircle, CheckCircle } from 'lucide-react';
 import { categoryService } from '../services/categoryService';
 import ConfirmDialog from '../components/ConfirmDialog';
 import Loading from '../components/Loading';
@@ -93,10 +92,10 @@ export default function Categories() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 page-enter">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
       {/* Toast */}
       {toast && (
-        <div className={`fixed top-5 right-5 z-50 flex items-center gap-2 px-5 py-3 rounded-xl shadow-lg text-white text-sm font-medium transition-all ${toast.type === 'error' ? 'bg-red-500' : 'bg-green-500'}`}>
+        <div className={`fixed top-5 right-5 z-50 flex items-center gap-2 px-5 py-3 rounded border text-sm font-medium ${toast.type === 'error' ? 'bg-red-50 border-red-200 text-red-700' : 'bg-green-50 border-green-200 text-green-700'}`}>
           {toast.type === 'error' ? <AlertCircle size={15} /> : <CheckCircle size={15} />}
           {toast.msg}
         </div>
@@ -116,7 +115,7 @@ export default function Categories() {
 
       {/* Add/Edit form */}
       {showForm && (
-        <div className="card p-6 mb-8 border-2 border-primary/20">
+        <div className="border border-stone-200 rounded-md p-5 mb-8 border-l-2 border-l-primary">
           <h2 className="font-semibold text-siram-text mb-4">
             {editTarget ? `Edit "${editTarget.name}"` : 'New Category'}
           </h2>
@@ -158,17 +157,15 @@ export default function Categories() {
       ) : error ? (
         <p className="text-red-500 text-sm">{error}</p>
       ) : categories.length === 0 ? (
-        <div className="text-center py-16 text-siram-muted">
-          <Tag size={36} className="mx-auto mb-3 opacity-30" />
-          <p>No categories yet. Create one above.</p>
+        <div className="py-16 text-siram-muted">
+          <p className="font-semibold text-siram-text mb-1">No categories yet.</p>
+          <p className="text-sm">Create one using the button above.</p>
         </div>
       ) : (
         <div className="space-y-3">
           {categories.map((cat) => (
-            <div key={cat.id} className="card p-4 flex items-center gap-4">
-              <div className="w-10 h-10 rounded-xl bg-siram-light flex items-center justify-center flex-shrink-0">
-                <Tag size={18} className="text-primary" />
-              </div>
+            <div key={cat.id} className="border border-stone-200 rounded-md p-4 flex items-center gap-4 hover:border-stone-300 transition-colors">
+              <span className="w-2 h-2 rounded-full bg-primary flex-shrink-0" />
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2">
                   <h3 className="font-semibold text-siram-text">{cat.name}</h3>
@@ -186,7 +183,7 @@ export default function Categories() {
                 </button>
                 <button
                   onClick={() => setDeleteTarget(cat)}
-                  className="p-2 rounded-xl text-siram-muted hover:text-red-500 hover:bg-red-50 transition-colors"
+                  className="p-2 rounded text-siram-muted hover:text-red-500 hover:bg-red-50 transition-colors"
                   aria-label="Delete"
                 >
                   <Trash2 size={15} />

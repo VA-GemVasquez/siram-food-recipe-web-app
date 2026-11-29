@@ -27,7 +27,7 @@ export default function Pagination({ pagination, onPageChange }) {
         <button
           onClick={() => onPageChange(page - 1)}
           disabled={page <= 1}
-          className="p-2 rounded-xl border border-siram-border hover:bg-siram-light disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          className="p-2 rounded border border-stone-200 hover:bg-stone-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
           aria-label="Previous page"
         >
           <ChevronLeft size={16} />
@@ -40,10 +40,10 @@ export default function Pagination({ pagination, onPageChange }) {
             <button
               key={p}
               onClick={() => onPageChange(p)}
-              className={`w-9 h-9 rounded-xl text-sm font-medium transition-colors ${
+              className={`w-9 h-9 rounded text-sm font-medium transition-colors ${
                 p === page
-                  ? 'bg-primary text-white shadow-sm'
-                  : 'border border-siram-border hover:bg-siram-light text-siram-text'
+                  ? 'bg-primary text-white'
+                  : 'border border-stone-200 hover:bg-stone-50 text-siram-text'
               }`}
             >
               {p}
@@ -54,7 +54,7 @@ export default function Pagination({ pagination, onPageChange }) {
         <button
           onClick={() => onPageChange(page + 1)}
           disabled={page >= totalPages}
-          className="p-2 rounded-xl border border-siram-border hover:bg-siram-light disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          className="p-2 rounded border border-stone-200 hover:bg-stone-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
           aria-label="Next page"
         >
           <ChevronRight size={16} />

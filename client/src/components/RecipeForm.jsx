@@ -135,8 +135,8 @@ export default function RecipeForm({ initialData = null, categories = [], onSubm
   return (
     <form onSubmit={handleSubmit} className="space-y-8" noValidate>
       {/* ── Basic Info ─────────────────────────────────────────── */}
-      <section className="card p-6 space-y-5">
-        <h2 className="font-display text-lg font-bold text-siram-text border-b border-siram-border pb-3">
+      <section className="border border-stone-200 rounded-md p-6 space-y-5">
+        <h2 className="font-display text-lg font-bold text-siram-text border-b border-stone-200 pb-3">
           Basic Information
         </h2>
 
@@ -241,8 +241,8 @@ export default function RecipeForm({ initialData = null, categories = [], onSubm
       </section>
 
       {/* ── Image ──────────────────────────────────────────────── */}
-      <section className="card p-6 space-y-4">
-        <h2 className="font-display text-lg font-bold text-siram-text border-b border-siram-border pb-3">
+      <section className="border border-stone-200 rounded-md p-6 space-y-4">
+        <h2 className="font-display text-lg font-bold text-siram-text border-b border-stone-200 pb-3">
           Recipe Image
         </h2>
         <div>
@@ -258,7 +258,7 @@ export default function RecipeForm({ initialData = null, categories = [], onSubm
         {/* Preview */}
         <div className="mt-3">
           {preview ? (
-            <div className="relative rounded-xl overflow-hidden h-52 bg-siram-light">
+            <div className="relative rounded-md overflow-hidden h-52 border border-stone-200">
               <img
                 src={preview}
                 alt="Preview"
@@ -270,8 +270,8 @@ export default function RecipeForm({ initialData = null, categories = [], onSubm
               </span>
             </div>
           ) : (
-            <div className="flex flex-col items-center justify-center h-40 rounded-xl bg-siram-light border-2 border-dashed border-siram-border text-siram-muted gap-2">
-              <Image size={28} className="opacity-40" />
+            <div className="flex flex-col items-center justify-center h-40 rounded-md bg-stone-50 border border-dashed border-stone-300 text-siram-muted gap-2">
+              <Image size={24} className="opacity-30" />
               <span className="text-sm">Enter a URL above to preview the image</span>
             </div>
           )}
@@ -279,8 +279,8 @@ export default function RecipeForm({ initialData = null, categories = [], onSubm
       </section>
 
       {/* ── Ingredients ────────────────────────────────────────── */}
-      <section className="card p-6 space-y-4">
-        <h2 className="font-display text-lg font-bold text-siram-text border-b border-siram-border pb-3">
+      <section className="border border-stone-200 rounded-md p-6 space-y-4">
+        <h2 className="font-display text-lg font-bold text-siram-text border-b border-stone-200 pb-3">
           Ingredients
         </h2>
 
@@ -347,8 +347,8 @@ export default function RecipeForm({ initialData = null, categories = [], onSubm
       </section>
 
       {/* ── Instructions ───────────────────────────────────────── */}
-      <section className="card p-6 space-y-4">
-        <h2 className="font-display text-lg font-bold text-siram-text border-b border-siram-border pb-3">
+      <section className="border border-stone-200 rounded-md p-6 space-y-4">
+        <h2 className="font-display text-lg font-bold text-siram-text border-b border-stone-200 pb-3">
           Cooking Instructions
         </h2>
 
@@ -356,9 +356,9 @@ export default function RecipeForm({ initialData = null, categories = [], onSubm
           {form.instructions.map((ins, i) => (
             <div key={i} className="flex gap-3 items-start">
               {/* Step number */}
-              <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-white text-sm font-bold flex items-center justify-center mt-1">
+              <span className="flex-shrink-0 w-7 h-7 rounded bg-primary text-white text-xs font-bold flex items-center justify-center mt-1">
                 {i + 1}
-              </div>
+              </span>
 
               <div className="flex-1">
                 <textarea

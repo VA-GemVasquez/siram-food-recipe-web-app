@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import {
-  ArrowLeft, Pencil, Trash2, Clock, Users, ChefHat,
-  Calendar, Tag, CheckCircle2,
+  ArrowLeft, Pencil, Trash2, Clock, Users, ChefHat, Calendar,
 } from 'lucide-react';
 import { recipeService } from '../services/recipeService';
 import { formatTime, formatDate, difficultyColor, formatQuantity } from '../utils/formatters';
@@ -15,12 +14,12 @@ export default function RecipeDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
 
-  const [recipe, setRecipe]         = useState(null);
-  const [loading, setLoading]       = useState(true);
-  const [error, setError]           = useState(null);
+  const [recipe, setRecipe]           = useState(null);
+  const [loading, setLoading]         = useState(true);
+  const [error, setError]             = useState(null);
   const [showConfirm, setShowConfirm] = useState(false);
-  const [deleting, setDeleting]     = useState(false);
-  const [toast, setToast]           = useState(null);
+  const [deleting, setDeleting]       = useState(false);
+  const [toast, setToast]             = useState(null);
 
   useEffect(() => {
     setLoading(true);
@@ -45,8 +44,8 @@ export default function RecipeDetails() {
 
   if (loading) return <Loading message="Loading recipe…" />;
   if (error)   return (
-    <div className="max-w-2xl mx-auto px-4 py-20 text-center">
-      <p className="text-red-500 font-medium text-lg">{error}</p>
+    <div className="max-w-2xl mx-auto px-4 py-20">
+      <p className="text-red-500 font-medium">{error}</p>
       <Link to="/recipes" className="btn-ghost mt-4 inline-flex">← Back to Recipes</Link>
     </div>
   );
@@ -61,10 +60,10 @@ export default function RecipeDetails() {
   const totalTime = (preparation_time || 0) + (cooking_time || 0);
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 page-enter">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
       {/* Toast */}
       {toast && (
-        <div className={`fixed top-5 right-5 z-50 px-5 py-3 rounded-xl shadow-lg text-white text-sm font-medium ${toast.type === 'error' ? 'bg-red-500' : 'bg-green-500'}`}>
+        <div className={`fixed top-5 right-5 z-50 px-5 py-3 rounded border text-sm font-medium ${toast.type === 'error' ? 'bg-red-50 border-red-200 text-red-700' : 'bg-green-50 border-green-200 text-green-700'}`}>
           {toast.msg}
         </div>
       )}
@@ -72,23 +71,23 @@ export default function RecipeDetails() {
       {/* Back + Actions */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
         <Link to="/recipes" className="btn-ghost text-sm">
-          <ArrowLeft size={16} />
+          <ArrowLeft size={15} />
           Back to Recipes
         </Link>
         <div className="flex gap-2">
           <Link to={`/recipes/${id}/edit`} className="btn-secondary text-sm">
-            <Pencil size={15} />
+            <Pencil size={14} />
             Edit
           </Link>
           <button onClick={() => setShowConfirm(true)} className="btn-danger text-sm">
-            <Trash2 size={15} />
+            <Trash2 size={14} />
             Delete
           </button>
         </div>
       </div>
 
       {/* Hero Image */}
-      <div className="rounded-2xl overflow-hidden h-64 sm:h-96 mb-8 shadow-card">
+      <div className="rounded-md overflow-hidden h-56 sm:h-80 mb-8 border border-stone-200">
         <img
           src={image_url || PLACEHOLDER}
           alt={recipe_name}
@@ -100,9 +99,7 @@ export default function RecipeDetails() {
       {/* Title + Meta */}
       <div className="mb-6">
         {category_name && (
-          <span className="badge bg-siram-light text-primary mb-3 inline-flex items-center gap-1">
-            <Tag size={11} /> {category_name}
-          </span>
+          <p className="text-xs font-medium text-primary uppercase tracking-widest mb-2">{category_name}</p>
         )}
         <h1 className="font-display text-3xl sm:text-4xl font-bold text-siram-text leading-tight">
           {recipe_name}
@@ -112,37 +109,47 @@ export default function RecipeDetails() {
         )}
       </div>
 
-      {/* Stats bar */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
-        {[
-          { icon: <Clock size={18} className="text-primary" />, label: 'Prep Time',   value: formatTime(preparation_time) },
-          { icon: <Clock size={18} className="text-secondary" />, label: 'Cook Time', value: formatTime(cooking_time) },
-          { icon: <Users size={18} className="text-primary" />, label: 'Servings',    value: servings ? `${servings} pax` : 'N/A' },
-          { icon: <ChefHat size={18} className="text-primary" />, label: 'Difficulty', value: difficulty || 'N/A',
-            extra: difficulty ? <span className={`badge ${difficultyColor(difficulty)} text-xs`}>{difficulty}</span> : null },
-        ].map((stat) => (
-          <div key={stat.label} className="card p-4 flex flex-col items-center text-center gap-1">
-            {stat.icon}
-            <span className="text-xs text-siram-muted uppercase tracking-wide font-medium">{stat.label}</span>
-            {stat.extra || <span className="font-bold text-siram-text text-sm">{stat.value}</span>}
-          </div>
-        ))}
+      {/* Stats bar — inline, no cards */}
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mb-8 py-4 border-y border-stone-200 text-sm text-siram-muted">
+        {preparation_time > 0 && (
+          <span className="flex items-center gap-1.5">
+            <Clock size={14} className="text-siram-muted" />
+            Prep: <strong className="text-siram-text ml-1">{formatTime(preparation_time)}</strong>
+          </span>
+        )}
+        {cooking_time > 0 && (
+          <span className="flex items-center gap-1.5">
+            <Clock size={14} className="text-siram-muted" />
+            Cook: <strong className="text-siram-text ml-1">{formatTime(cooking_time)}</strong>
+          </span>
+        )}
+        {servings > 0 && (
+          <span className="flex items-center gap-1.5">
+            <Users size={14} className="text-siram-muted" />
+            <strong className="text-siram-text">{servings}</strong> servings
+          </span>
+        )}
+        {difficulty && (
+          <span className="flex items-center gap-1.5">
+            <ChefHat size={14} className="text-siram-muted" />
+            <span className={`badge ${difficultyColor(difficulty)}`}>{difficulty}</span>
+          </span>
+        )}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
         {/* Ingredients */}
         <div className="md:col-span-2">
-          <div className="card p-6 h-fit">
-            <h2 className="font-display text-xl font-bold text-siram-text mb-4 flex items-center gap-2">
-              <span className="w-7 h-7 rounded-lg bg-siram-light flex items-center justify-center text-primary text-sm">🥘</span>
+          <div className="border border-stone-200 rounded-md p-5 h-fit">
+            <h2 className="font-display text-lg font-bold text-siram-text mb-4">
               Ingredients
-              <span className="ml-auto text-sm font-normal text-siram-muted">{ingredients.length} items</span>
+              <span className="ml-2 text-sm font-normal font-sans text-siram-muted">({ingredients.length})</span>
             </h2>
             {ingredients.length > 0 ? (
               <ul className="space-y-2.5">
                 {ingredients.map((ing, i) => (
                   <li key={i} className="flex items-start gap-2 text-sm">
-                    <div className="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0" />
+                    <span className="w-1 h-1 rounded-full bg-primary mt-2 flex-shrink-0 block" />
                     <span className="text-siram-muted">
                       {ing.quantity ? `${formatQuantity(ing.quantity)} ${ing.unit || ''}`.trim() + ' — ' : ''}
                       <span className="text-siram-text font-medium">{ing.ingredient_name}</span>
@@ -158,18 +165,15 @@ export default function RecipeDetails() {
 
         {/* Instructions */}
         <div className="md:col-span-3">
-          <div className="card p-6">
-            <h2 className="font-display text-xl font-bold text-siram-text mb-4 flex items-center gap-2">
-              <span className="w-7 h-7 rounded-lg bg-siram-light flex items-center justify-center text-primary text-sm">📋</span>
-              Instructions
-            </h2>
+          <div className="border border-stone-200 rounded-md p-5">
+            <h2 className="font-display text-lg font-bold text-siram-text mb-4">Instructions</h2>
             {instructions.length > 0 ? (
               <ol className="space-y-5">
                 {instructions.map((ins, i) => (
                   <li key={i} className="flex gap-4 items-start">
-                    <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-white text-sm font-bold flex items-center justify-center shadow-sm">
+                    <span className="flex-shrink-0 w-7 h-7 rounded bg-primary text-white text-xs font-bold flex items-center justify-center">
                       {ins.step_number || i + 1}
-                    </div>
+                    </span>
                     <p className="text-siram-text leading-relaxed pt-1 text-sm">{ins.instruction}</p>
                   </li>
                 ))}
@@ -182,14 +186,13 @@ export default function RecipeDetails() {
       </div>
 
       {/* Footer meta */}
-      <div className="flex items-center gap-2 mt-8 pt-6 border-t border-siram-border text-xs text-siram-muted">
-        <Calendar size={13} />
+      <div className="flex items-center gap-2 mt-8 pt-5 border-t border-stone-200 text-xs text-siram-muted">
+        <Calendar size={12} />
         Added on {formatDate(created_at)}
         {totalTime > 0 && (
           <>
-            <span className="mx-2">·</span>
-            <Clock size={13} />
-            Total time: {formatTime(totalTime)}
+            <span className="mx-1">·</span>
+            Total: {formatTime(totalTime)}
           </>
         )}
       </div>
