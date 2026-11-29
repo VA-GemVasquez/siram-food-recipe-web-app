@@ -7,6 +7,7 @@ import { recipeService } from '../services/recipeService';
 import { formatTime, formatDate, difficultyColor, formatQuantity } from '../utils/formatters';
 import Loading from '../components/Loading';
 import ConfirmDialog from '../components/ConfirmDialog';
+import Reveal from '../components/Reveal';
 
 const PLACEHOLDER = 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1200&q=80';
 
@@ -42,7 +43,11 @@ export default function RecipeDetails() {
     }
   };
 
-  if (loading) return <Loading message="Loading recipe…" />;
+  if (loading) return (
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+      <Loading message="Loading recipe…" count={1} />
+    </div>
+  );
   if (error)   return (
     <div className="max-w-2xl mx-auto px-4 py-20">
       <div className="bg-chili-50 border border-chili-400 rounded-md p-4">
@@ -62,7 +67,7 @@ export default function RecipeDetails() {
   const totalTime = (preparation_time || 0) + (cooking_time || 0);
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 content-fade-in">
       {/* Toast */}
       {toast && (
         <div
@@ -147,7 +152,7 @@ export default function RecipeDetails() {
 
       <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
         {/* Ingredients */}
-        <div className="md:col-span-2">
+        <Reveal className="md:col-span-2">
           <div className="bg-soft-white border border-cream-300 rounded-md p-5 h-fit shadow-warm">
             <h2 className="font-display text-lg font-bold text-brown mb-4">
               Ingredients
@@ -169,10 +174,10 @@ export default function RecipeDetails() {
               <p className="text-brown-700 text-sm">No ingredients listed.</p>
             )}
           </div>
-        </div>
+        </Reveal>
 
         {/* Instructions */}
-        <div className="md:col-span-3">
+        <Reveal className="md:col-span-3" delay={80}>
           <div className="bg-soft-white border border-cream-300 rounded-md p-5 shadow-warm">
             <h2 className="font-display text-lg font-bold text-brown mb-4">Instructions</h2>
             {instructions.length > 0 ? (
@@ -190,7 +195,7 @@ export default function RecipeDetails() {
               <p className="text-brown-700 text-sm">No instructions added.</p>
             )}
           </div>
-        </div>
+        </Reveal>
       </div>
 
       {/* Footer meta */}

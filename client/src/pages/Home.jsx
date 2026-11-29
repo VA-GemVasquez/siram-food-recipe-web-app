@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import Reveal from '../components/Reveal';
 
 export default function Home() {
   const features = [
@@ -46,11 +47,13 @@ export default function Home() {
             Everything you need to manage your recipe collection
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {features.map((f) => (
-              <div key={f.title} className="bg-soft-white p-5 rounded-md shadow-warm">
-                <h3 className="font-semibold text-brown mb-1">{f.title}</h3>
-                <p className="text-brown-700 text-sm">{f.desc}</p>
-              </div>
+            {features.map((f, idx) => (
+              <Reveal key={f.title} delay={idx * 60}>
+                <div className="bg-soft-white p-5 rounded-md shadow-warm h-full">
+                  <h3 className="font-semibold text-brown mb-1">{f.title}</h3>
+                  <p className="text-brown-700 text-sm">{f.desc}</p>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -58,7 +61,7 @@ export default function Home() {
 
       {/* ── CTA ───────────────────────────────────────────────── */}
       <section className="bg-cream px-4 sm:px-6 py-14">
-        <div className="max-w-6xl mx-auto">
+        <Reveal className="max-w-6xl mx-auto">
           <h2 className="font-display text-2xl font-bold text-brown mb-2">
             Ready to cook something amazing?
           </h2>
@@ -73,7 +76,7 @@ export default function Home() {
               Share a Recipe
             </Link>
           </div>
-        </div>
+        </Reveal>
       </section>
     </div>
   );

@@ -3,6 +3,7 @@ import { Plus, Pencil, Trash2, AlertCircle, CheckCircle } from 'lucide-react';
 import { categoryService } from '../services/categoryService';
 import ConfirmDialog from '../components/ConfirmDialog';
 import Loading from '../components/Loading';
+import Reveal from '../components/Reveal';
 
 export default function Categories() {
   const [categories, setCategories] = useState([]);
@@ -163,7 +164,7 @@ export default function Categories() {
 
       {/* List */}
       {loading ? (
-        <Loading message="Loading categories…" />
+        <Loading message="Loading categories…" count={3} />
       ) : error ? (
         <div className="bg-chili-50 border border-chili-400 rounded-md p-4">
           <p className="text-chili-400 text-sm">{error}</p>
@@ -174,37 +175,38 @@ export default function Categories() {
           <p className="text-sm">Create one using the button above.</p>
         </div>
       ) : (
-        <div className="space-y-3">
-          {categories.map((cat) => (
-            <div
-              key={cat.id}
-              className="bg-soft-white border border-cream-300 rounded-md p-4 flex items-center gap-4 hover:border-chili transition-colors shadow-warm"
-            >
-              <span className="w-2 h-2 rounded-full bg-chili flex-shrink-0" />
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2">
-                  <h3 className="font-semibold text-brown">{cat.name}</h3>
-                  <span className="badge bg-orange text-brown text-xs">
-                    {cat.recipe_count} recipe{cat.recipe_count !== 1 ? 's' : ''}
-                  </span>
+        <div className="space-y-3 content-fade-in">
+          {categories.map((cat, idx) => (
+            <Reveal key={cat.id} delay={(idx % 4) * 50}>
+              <div
+                className="bg-soft-white border border-cream-300 rounded-md p-4 flex items-center gap-4 hover:border-chili transition-colors shadow-warm"
+              >
+                <span className="w-2 h-2 rounded-full bg-chili flex-shrink-0" />
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2">
+                    <h3 className="font-semibold text-brown">{cat.name}</h3>
+                    <span className="badge bg-orange text-brown text-xs">
+                      {cat.recipe_count} recipe{cat.recipe_count !== 1 ? 's' : ''}
+                    </span>
+                  </div>
+                  {cat.description && (
+                    <p className="text-brown-700 text-sm truncate">{cat.description}</p>
+                  )}
                 </div>
-                {cat.description && (
-                  <p className="text-brown-700 text-sm truncate">{cat.description}</p>
-                )}
+                <div className="flex gap-2 flex-shrink-0">
+                  <button onClick={() => openEdit(cat)} className="btn-ghost p-2 text-sm" aria-label="Edit">
+                    <Pencil size={15} />
+                  </button>
+                  <button
+                    onClick={() => setDeleteTarget(cat)}
+                    className="p-2 rounded text-brown-700 hover:text-chili-400 hover:bg-chili-50 transition-colors"
+                    aria-label="Delete"
+                  >
+                    <Trash2 size={15} />
+                  </button>
+                </div>
               </div>
-              <div className="flex gap-2 flex-shrink-0">
-                <button onClick={() => openEdit(cat)} className="btn-ghost p-2 text-sm" aria-label="Edit">
-                  <Pencil size={15} />
-                </button>
-                <button
-                  onClick={() => setDeleteTarget(cat)}
-                  className="p-2 rounded text-brown-700 hover:text-chili-400 hover:bg-chili-50 transition-colors"
-                  aria-label="Delete"
-                >
-                  <Trash2 size={15} />
-                </button>
-              </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       )}
