@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import Navbar        from './components/Navbar';
 import BottomNav     from './components/BottomNav';
 import Footer        from './components/Footer';
+import Preloader     from './components/Preloader';
 import Home          from './pages/Home';
 import Recipes       from './pages/Recipes';
 import RecipeDetails from './pages/RecipeDetails';
@@ -119,6 +120,7 @@ function AppLayout() {
 export default function App() {
   return (
     <BrowserRouter>
+      <Preloader />
       <AppLayout />
     </BrowserRouter>
   );
